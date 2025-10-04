@@ -30,7 +30,7 @@ function initializeGames() {
         cells[i].addEventListener("click", handlerCellClick)
     }
     restartBtn.addEventListener("click", restartGame);
-    statusText.textContent = 'vez do jogador ${currentPlayer}';
+    statusText.textContent = `vez do jogador ${currentPlayer}`;
 }
 
 function handlerCellClick(event) {
@@ -50,5 +50,56 @@ function handlerCellClick(event) {
         cell.classList.add("o")
     }
     
-    checkWinner()
+    checkWinner();
 }
+
+function checkWinner(){
+    let roundWon = false;
+
+    //percorre todas as condições de vitoria 
+    for (let i = 0; i < winningConditions.length; i+=1) {
+        const [a, b, c,] = winningConditions[i]
+        if (board[a] && board[a] === board[b] && board[a] === board[c]){
+            roundWon = true;
+            break;
+        }
+    }
+
+    //se alguem venceu 
+    if (roundWon) {
+        statusText.textContent = `jogador ${currentPlayer} venceu!`;
+        gameActive = false;
+        return;
+     } 
+
+      // se todas as celulas estiverem preenchidas e ninguem ganhou, empate
+     if (!board.includes("")){
+        statusText.textContent = "empate!";
+        gameActive = false;
+        return;
+     }
+   
+     // inverte jogador 
+     if (currentPlayer === "X"){
+         currentPlayer = "O";
+     } else {
+        currentPlayer = "X";
+     }
+     statusText.textContent = `vez do jogador ${currentPlayer}`;
+
+ }
+
+ function restartGame() {
+    currentPlayer = "X";
+    board = ["","","","","","","","",""];
+    gameActive = true;
+    statusText.textContent = `vez do jogador ${currentPlayer}`;
+
+    for (let i = 0; i < cells.length; i+=1) {
+        cells[i].textContent = "";
+        cells[i].classList.remove("x");
+        cells[i].classList.remove("o");
+    }
+ }
+ 
+ initializeGames();
